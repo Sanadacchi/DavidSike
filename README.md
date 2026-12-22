@@ -72,6 +72,6 @@ Rebuild the camera after editing the script:
 
 Animatable parts in the GLB (node names): `ShutterButton`, `MainDial`, `ModeDial`, `PopupFlash`, `LensZoomRing`, `PowerLever`, `ScreenAssembly` (the vari-angle screen, hinged), `LCDScreen`, `QuickControlDial`, `SetButton`, `MenuButton`, `InfoButton`, `AELockButton`, `AFPointButton`, `QButton`, `PlaybackButton`, `MovieButton`, `ISOButton` and `LensReleaseButton`.
 
-Note: Vite 8 asks for Node 20.19 or newer. It runs on 20.18 with a warning, but upgrading Node is a good idea.
+Note: use Node 20.19 or newer (22 is a good choice). On older versions a fresh `npm install` leaves out a part that Vite 8 needs.
 
 All photographs © David Sike.
