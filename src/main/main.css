@@ -88,6 +88,13 @@
 }
 .nav nav button:hover::after { transform: scaleX(1); }
 
+/* credit */
+.credit { position: absolute; left: calc(48px * var(--s)); bottom: max(8px, 28px * var(--s)); font-size: max(10px, 11px * var(--s)); line-height: 1.2; letter-spacing: 0.06em; opacity: 0; pointer-events: none; transition: opacity 0.4s ease, color 0.6s ease; }
+.r50[data-entered] .credit { opacity: 0.7; }
+.r50[data-view='menu'] .credit { color: #fff; }
+.r50[data-view='playback'] .credit { opacity: 0; }
+.r50[data-tall] .credit { left: 0; right: 0; bottom: calc(9px * var(--s)); text-align: center; font-size: max(9.5px, 10px * var(--s)); }
+
 /* the camera -------------------------------------------------------------- */
 
 .cam-layer {
@@ -343,7 +350,7 @@
 .r50[data-tall] .notes path { stroke-width: 1.2; }
 .r50[data-tall] .notes p { font-size: 19px; }
 
-.r50[data-tall] .board { --low: calc((var(--h) - 300px) / 2); --dx: calc(var(--w) / 2 + 13px); }
+.r50[data-tall] .board { --low: calc((var(--h) - 272px) / 2); --dx: calc(var(--w) / 2 + 13px); }
 .r50[data-tall] .dial-group { transform: translate(calc(var(--dx) - 1060px), calc(var(--h) - 540px - var(--low))) scale(var(--dial)); }
 .r50[data-tall] .menu-shade-left { display: none; }
 .r50[data-tall] .menu-shade-top { height: calc(600px + var(--h) - var(--low) - 330px * var(--dial)); background: linear-gradient(#080809 calc(100% - 60px), rgba(8, 8, 9, 0)); }

@@ -53,13 +53,13 @@ export function camera(l: Layout) {
   if (!l.tall) {
     return { x: 160, y: 56, h: 831.5, lcd: { x: 125, y: 297, w: 611, h: 407 }, dial: { x: 874, y: 454, set: 43 }, play: { x: 824.5, y: 614.5 }, info: { x: 153, y: 215 }, menu: { x: 238, y: 215 } }
   }
-  // 64 for the nav above, 44 for the notes below, 279 for the camera around its screen
-  const lcdH = Math.round(clamp(240, l.h - 64 - 44 - 279, 394))
+  // 64 for the nav above, 58 for the notes and credit below, 279 for the camera around its screen
+  const lcdH = Math.round(clamp(240, l.h - 64 - 58 - 279, 394))
   const h = lcdH + 279
   const dialY = lcdH + 199
   return {
     x: (l.w - 390) / 2,
-    y: 62 + Math.max(0, l.h - 64 - 44 - h) * 0.42,
+    y: 62 + Math.max(0, l.h - 64 - 58 - h) * 0.42,
     h,
     lcd: { x: 37, y: 102, w: 315, h: lcdH },
     dial: { x: 195, y: dialY, set: 29 },

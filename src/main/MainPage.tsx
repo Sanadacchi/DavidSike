@@ -262,7 +262,7 @@ export default function MainPage({ entered, onReplay }: Props) {
     '--h': `${l.h}px`,
     '--type': l.type,
     // the menu's mode dial on upright windows: always whole, under the thumbnails
-    '--dial': Math.min(0.6, (l.w - 44) / 704, (l.h - 312) / 704),
+    '--dial': Math.min(0.6, (l.w - 44) / 704, (l.h - 340) / 704),
     // landing to playback is one zoom of the same picture
     '--cam': zoomed ? 'translate(-173px, -406px) scale(1.7027)' : `translate(${cam.x}px, ${cam.y}px)`,
     '--cam-h': `${cam.h}px`,
@@ -450,6 +450,8 @@ export default function MainPage({ entered, onReplay }: Props) {
           <button type="button" onClick={() => openMenu(sectionIndex('contact'))}>Book a shoot</button>
         </nav>
       </header>
+
+      <footer className="credit">Built by Sanadacchi</footer>
     </main>
   )
 }
