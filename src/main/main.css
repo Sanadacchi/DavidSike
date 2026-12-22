@@ -1,0 +1,412 @@
+.r50 {
+  --red: #d8261c;
+  --move: 0.95s cubic-bezier(0.7, 0, 0.15, 1);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--mono);
+  text-rendering: geometricPrecision;
+  user-select: none;
+  touch-action: none;
+  transition: background-color 0.7s ease;
+}
+.r50[data-view='playback'] { background: #121212; }
+.r50[data-view='menu'] { background: #0e0e0f; }
+.r50 :is(p, h1, h2, dl, dd) { margin: 0; font-weight: 400; }
+.r50 button { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; }
+.r50 button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.board {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: var(--h);
+  transform: translate(-50%, -50%) scale(var(--s));
+}
+
+/* display type ------------------------------------------------------------ */
+
+.r50 :is(.lcd-title, .pb-title, .menu-title, .tall-title, .wordmark) {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+}
+.r50 :is(.lcd-title, .pb-title, .menu-title, .tall-title) {
+  position: absolute;
+  width: max-content;
+  transform-origin: 0 76%;
+}
+.rise { display: inline-block; animation: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes rise { from { opacity: 0; transform: translateY(0.22em); } }
+@keyframes fade { from { opacity: 0; } }
+
+/* white type on black renders heavier in the browser than in Figma: one weight lighter evens it out */
+.r50 :is(.lcd p, .details, .details :is(p, dl, dd, button), .menu-line) { font-weight: 300; }
+.r50 .details .pb-title { font-weight: 500; }
+
+/* nav --------------------------------------------------------------------- */
+
+.nav {
+  will-change: opacity; /* its own layer, so its type is smoothed like the rest */
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(84px * var(--s));
+  padding: 0 calc(48px * var(--s));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 0.4s ease, color 0.6s ease;
+}
+.r50[data-entered] .nav { opacity: 1; }
+.r50[data-view='playback'] .nav { opacity: 0; pointer-events: none; }
+.r50[data-view='menu'] .nav { color: #fff; }
+.r50[data-view='menu'] .nav nav button { font-weight: 300; }
+.nav .wordmark { font-size: calc(24px * var(--s)); }
+.nav nav { display: flex; gap: calc(36px * var(--s)); margin-right: -1px; }
+.r50 .nav nav button {
+  position: relative;
+  padding: 10px 0;
+  font-size: max(10.5px, calc(12px * var(--s)));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nav nav button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.08em 6px 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nav nav button:hover::after { transform: scaleX(1); }
+
+/* the camera -------------------------------------------------------------- */
+
+.cam-layer {
+  position: absolute;
+  inset: 0;
+  /* not quite 0, so the browser has it drawn and ready behind the intro */
+  opacity: 0.01;
+  will-change: transform, opacity;
+  transform: translateY(46px);
+  transform-origin: 75% 20%;
+  transition: opacity 0.6s ease, transform var(--move), visibility 0s;
+}
+.r50[data-entered] .cam-layer { opacity: 1; transform: none; will-change: auto; }
+/* going to the menu, you move up towards the dial on top */
+.r50[data-view='menu'] .cam-layer {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(150px) scale(1.35);
+  transition: opacity 0.45s ease, transform var(--move), visibility 0s 0.95s;
+}
+
+.contact-shadow {
+  position: absolute;
+  left: 230px;
+  top: 812px;
+  width: 980px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+  filter: blur(17px);
+  transition: opacity 0.3s ease;
+}
+.r50[data-view='playback'] .contact-shadow { opacity: 0; }
+
+.cam {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1120px;
+  height: 831.5px;
+  transform-origin: 0 0;
+  transform: var(--cam);
+  transition: transform var(--move);
+}
+.cam-back { display: block; width: 100%; height: 100%; pointer-events: none; }
+
+.ring {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: url(/main/r50-back.webp) 0 0 / 100% 100%;
+  transform-origin: 873.94px 453.94px;
+  mask-image: radial-gradient(circle at 873.94px 453.94px, transparent 56px, #000 57px, #000 94.5px, transparent 95.5px);
+}
+
+.dial-hit { position: absolute; left: 777px; top: 357px; width: 194px; height: 194px; border-radius: 50%; cursor: grab; }
+.dial-hit:active { cursor: grabbing; }
+.r50 .hit {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.1s;
+}
+.r50 .hit:hover { opacity: 1; }
+.r50 .hit:focus-visible { opacity: 1; outline-color: #fff; }
+.r50 .hit:active { opacity: 1; background: rgba(0, 0, 0, 0.4); }
+
+/* its screen -------------------------------------------------------------- */
+
+.lcd {
+  position: absolute;
+  left: 125px;
+  top: 297px;
+  width: 611px;
+  height: 407px;
+  overflow: hidden;
+  background: #040405;
+  color: #fff;
+}
+/* a dark rim, so the photo never bleeds a bright hairline into the bezel */
+.lcd::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(4, 4, 5, 0.7); pointer-events: none; }
+.lcd p { line-height: normal; white-space: pre; }
+.lcd-photo { position: absolute; inset: 0; cursor: pointer; }
+.frame { position: absolute; left: 0; top: 0; overflow: hidden; transition: width var(--move), height var(--move); }
+.frame-layer { position: absolute; inset: 0; background: #040405; animation: fade 0.35s ease both; }
+.frame-layer.next { animation: wipe-next 0.6s cubic-bezier(0.7, 0, 0.15, 1) both; }
+.frame-layer.prev { animation: wipe-prev 0.6s cubic-bezier(0.7, 0, 0.15, 1) both; }
+.frame-layer img { position: absolute; display: block; max-width: none; transition: left var(--move), top var(--move), width var(--move), height var(--move); }
+@keyframes wipe-next { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes wipe-prev { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.drift { animation: drift 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+@keyframes drift { from { transform: translateY(var(--from)); } }
+
+.lcd-home { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.45s ease 0.4s; }
+.r50[data-view='playback'] .lcd-home { opacity: 0; transition: opacity 0.25s ease; }
+.shade-top { position: absolute; inset: -1px -1px auto; height: 91px; background: linear-gradient(rgba(0, 0, 0, 0.6), transparent); }
+.shade-bottom { position: absolute; inset: auto -1px -1px; height: 141px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.78)); }
+.lcd-exif, .lcd-count, .lcd-set { position: absolute; font-size: 13px; letter-spacing: 0.04em; }
+.lcd-exif { left: 22px; top: 20px; }
+.lcd-count { right: 22px; top: 20px; }
+.lcd-title { left: 20px; top: 318px; font-size: 58px; }
+.lcd-set { right: 22px; top: 364px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.film-bar { position: absolute; inset: auto 0 0; height: 3px; background: var(--red); transform-origin: 0 50%; opacity: 0; transition: transform 0.4s ease, opacity 0.3s ease; }
+.r50[data-film] .film-bar { opacity: 1; }
+
+/* the screen is white when the print lands on it, then the photo comes up */
+.lcd-flash { position: absolute; inset: 0; background: #f9f7f2; pointer-events: none; }
+.r50[data-entered] .lcd-flash { opacity: 0; transition: opacity 1s ease 1.1s; }
+
+/* playback ---------------------------------------------------------------- */
+
+.lcd-playback {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1040px;
+  height: 694px;
+  transform: scale(0.5875);
+  transform-origin: 0 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.r50[data-view='playback'] .lcd-playback { opacity: 1; transition: opacity 0.45s ease 0.55s; }
+.r50[data-view='playback'] .details { pointer-events: auto; }
+.details { transition: opacity 0.3s ease; }
+.r50 .details.off { opacity: 0; pointer-events: none; }
+.lcd-playback .details { position: absolute; inset: 0 0 0 463px; }
+.pb-title { left: 37px; top: 34px; font-size: 92px; letter-spacing: -0.01em; }
+.pb-count { position: absolute; left: 43px; top: 158px; font-size: 14px; letter-spacing: 0.06em; white-space: pre; }
+.pb-exif { position: absolute; left: 43px; top: 214px; display: grid; grid-template-columns: repeat(4, 130px); line-height: normal; }
+.pb-exif div { position: relative; height: 60px; }
+.pb-exif dd { font-size: 28px; white-space: nowrap; }
+.pb-exif dt { position: absolute; top: 40px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.histogram { position: absolute; left: 42.25px; top: 304px; width: 497.5px; height: 150.75px; overflow: visible; }
+.histogram path { transition: d 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.strip { position: absolute; left: 37px; top: 484px; width: 508px; height: 148px; padding: 6px; overflow: hidden; }
+.strip-track { display: flex; gap: 9px; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.r50 .strip button { position: relative; flex: none; width: 92px; height: 136px; background: #161616; }
+.strip img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: opacity 0.25s ease; }
+.strip button:hover img, .strip .on img { opacity: 1; }
+.r50 .strip .on { outline: 4px solid var(--red); outline-offset: 0; }
+.pb-hint, .r50 .pb-back { position: absolute; top: 652px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; line-height: normal; }
+.pb-hint { left: 43px; }
+.r50 .pb-back { right: 37px; padding: 12px; margin: -12px; }
+.r50 .pb-back:hover { color: #ff3b22; }
+
+/* handwritten notes ------------------------------------------------------- */
+
+.notes { position: absolute; inset: 0; pointer-events: none; color: var(--red); transition: opacity 0.25s ease; }
+.notes svg { position: absolute; inset: 0; width: 1440px; height: 900px; overflow: visible; }
+.notes path { fill: none; stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.notes circle { fill: var(--red); opacity: 0; }
+.r50 .notes p { position: absolute; font-family: var(--hand); font-weight: 700; font-size: 28px; line-height: normal; white-space: nowrap; clip-path: inset(-10% 104% -10% -4%); }
+.r50[data-view='camera'][data-entered][data-notes] .notes path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s ease var(--d); }
+.r50[data-view='camera'][data-entered][data-notes] .notes circle { opacity: 1; transition: opacity 0.2s ease var(--d); }
+.r50[data-view='camera'][data-entered][data-notes] .notes p { clip-path: inset(-10% -6% -10% -4%); transition: clip-path 0.7s ease calc(var(--d) + 0.35s); }
+.notes :is(g, p):nth-of-type(1) { --d: 1.3s; }
+.notes :is(g, p):nth-of-type(2) { --d: 1.7s; }
+.notes :is(g, p):nth-of-type(3) { --d: 2.1s; }
+.r50:not([data-view='camera']) .notes, .r50:not([data-notes]) .notes { opacity: 0; }
+
+/* the mode dial menu ------------------------------------------------------ */
+
+.menu-layer {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-60px) scale(0.92);
+  transform-origin: 74% 60%;
+  transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.7, 0, 0.15, 1), visibility 0s 0.8s;
+}
+.r50[data-view='menu'] .menu-layer {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.6s ease 0.2s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, visibility 0s;
+}
+.dial-group { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 1060px 540px; }
+.dial-render, .dial-rim, .dial-rim img { position: absolute; left: -133px; top: -228px; width: 2100px; height: 1312.5px; max-width: none; pointer-events: none; }
+.dial-rim { opacity: 0; transform-origin: 1195px 766.5px; mask-image: radial-gradient(circle at 1195px 766.5px, transparent 296px, #000 297px, #000 351px, transparent 353px); }
+.dial-rim img { left: 0; top: 0; }
+.dial-top { position: absolute; left: 760px; top: 240px; width: 600px; height: 600px; pointer-events: none; }
+.dial-labels { position: absolute; left: 706px; top: 186px; width: 708px; height: 708px; border-radius: 50%; cursor: grab; }
+.dial-labels:active { cursor: grabbing; }
+.dial-label { position: absolute; left: 354px; top: 354px; width: 0; height: 0; pointer-events: none; }
+.r50 .dial-label button {
+  position: absolute;
+  left: -266px;
+  top: -15.5px;
+  height: 31px;
+  line-height: 31px;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  transition: color 0.25s ease;
+}
+.r50 .dial-label.on button { color: #ff3b22; font-weight: 500; }
+
+/* the shades run past the board so wider windows stay seamless */
+.menu-shade-left { position: absolute; left: -1200px; top: -600px; width: 2100px; height: 2100px; pointer-events: none; background: linear-gradient(90deg, #080809 1200px, rgba(8, 8, 9, 0.92) 1758px, rgba(8, 8, 9, 0)); }
+.menu-shade-top { position: absolute; left: -1200px; top: -600px; width: 3840px; height: 770px; pointer-events: none; background: linear-gradient(rgba(8, 8, 9, 0.96) 600px, rgba(8, 8, 9, 0.85) 668px, rgba(8, 8, 9, 0)); }
+.index-mark { position: absolute; left: 652px; top: 523px; width: 34px; height: 34px; }
+.menu-line { position: absolute; left: 56px; top: 372px; font-size: 13px; line-height: normal; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; animation: fade 0.5s ease; }
+.menu-title { left: 44px; top: 408px; font-size: 180px; letter-spacing: -0.03em; }
+.menu-thumbs { position: absolute; left: 56px; top: 690px; display: flex; gap: 10px; }
+.r50 .menu-thumbs button { width: 112px; height: 150px; overflow: hidden; background: #161616; animation: fade 0.5s ease both; }
+.menu-thumbs button:nth-child(2) { animation-delay: 0.05s; }
+.menu-thumbs button:nth-child(3) { animation-delay: 0.1s; }
+.menu-thumbs button:nth-child(4) { animation-delay: 0.15s; }
+.menu-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.menu-thumbs button:hover img { transform: scale(1.06); }
+
+/* About and Contact: words where the thumbnails would be */
+.r50 :is(.menu-text, .menu-links) { --t: min(var(--type), 1.5); position: absolute; left: 56px; top: calc(676px - (var(--t) - 1) * 230px); margin: 0; padding: 0; font-weight: 300; animation: fade 0.5s ease; }
+.menu-text { width: 570px; font-size: calc(17px * var(--t)); line-height: 1.6; }
+.menu-links { list-style: none; display: grid; gap: calc(14px * var(--t)); }
+.menu-links li { display: grid; grid-template-columns: calc(110px * var(--t)) auto; align-items: baseline; }
+.menu-links span { font-size: calc(12px * var(--t)); letter-spacing: 0.08em; text-transform: uppercase; }
+.menu-links a { padding: 6px 0; color: inherit; font-size: calc(20px * var(--t)); text-decoration: underline 1px; text-underline-offset: 6px; user-select: text; transition: color 0.2s ease; }
+.menu-links a:hover { color: #ff3b22; }
+.menu-links a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.r50:not([data-tall])[data-words] :is(.menu-line, .menu-title) { margin-top: calc((1 - min(var(--type), 1.5)) * 230px); }
+
+/* upright windows: the camera stands up ------------------------------------ */
+
+.r50[data-tall] .nav { height: calc(64px * var(--s)); padding: 0 calc((var(--w) - 390px) / 2 * var(--s) + 20px * var(--s)); }
+.r50[data-tall] .nav nav { gap: calc(16px * var(--s)); }
+.r50[data-tall] .cam { width: 390px; height: var(--cam-h); }
+.r50[data-tall] .cam-layer { transform-origin: 50% 20%; }
+.r50[data-tall] .contact-shadow { left: calc((var(--w) - 340px) / 2); top: calc(var(--cam-y) + var(--cam-h) - 16px); width: 340px; height: 20px; filter: blur(9px); }
+.tall-body { position: absolute; left: 11.4px; right: 10.9px; top: 88px; bottom: 0; border: solid transparent; border-width: 0 24.9px 20.8px; border-image: url(/main/tall-body.webp) 0 158 132 fill stretch; background: linear-gradient(#232325, #232325) 50% 4px / calc(100% - 8px) calc(100% - 16px) no-repeat border-box; background-origin: border-box; }
+.tall-top { position: absolute; left: 6px; top: 0; width: 378px; }
+.tall-screen { position: absolute; left: 19px; top: 86px; width: 352px; border: solid transparent; border-width: 16.2px 18.8px 16.7px 18.2px; border-image: url(/main/tall-screen.webp) 74 86 77 83 fill stretch; filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.55)); }
+.tall-dial { position: absolute; left: 126px; width: 138px; height: 138px; background: url(/main/tall-dial.webp) 0 0 / 100% 100%; pointer-events: none; }
+.tall-dial .ring { background: inherit; transform-origin: 50% 50%; mask-image: radial-gradient(circle, transparent 38.5px, #000 39px, #000 65px, transparent 66px); }
+.tall-button { position: absolute; width: 60px; height: 60px; pointer-events: none; }
+.r50[data-tall] :is(.lcd-exif, .lcd-count, .lcd-set) { font-size: 11px; }
+.r50[data-tall] :is(.lcd-exif, .lcd-count) { top: 14px; }
+.r50[data-tall] .lcd-exif { left: 15px; }
+.r50[data-tall] :is(.lcd-count, .lcd-set) { right: 15px; }
+.r50[data-tall] .lcd-set { top: auto; bottom: 17px; }
+.r50[data-tall] .lcd-title { left: 14px; top: auto; bottom: 5px; font-size: 42px; }
+.r50[data-tall] .notes svg { width: 390px; height: 700px; }
+.r50[data-tall] .notes path { stroke-width: 1.2; }
+.r50[data-tall] .notes p { font-size: 19px; }
+
+.r50[data-tall] .board { --low: calc((var(--h) - 300px) / 2); --dx: calc(var(--w) / 2 + 13px); }
+.r50[data-tall] .dial-group { transform: translate(calc(var(--dx) - 1060px), calc(var(--h) - 540px - var(--low))) scale(var(--dial)); }
+.r50[data-tall] .menu-shade-left { display: none; }
+.r50[data-tall] .menu-shade-top { height: calc(600px + var(--h) - var(--low) - 330px * var(--dial)); background: linear-gradient(#080809 calc(100% - 60px), rgba(8, 8, 9, 0)); }
+.r50[data-tall] .index-mark { left: calc(var(--dx) - 23px - 352px * var(--dial)); top: calc(var(--h) - 9px - var(--low)); width: 18px; height: 18px; }
+.r50[data-tall] .menu-line { left: calc((var(--w) - 390px) / 2 + 22px); top: 84px; font-size: 11px; }
+.r50[data-tall] .menu-title { left: calc((var(--w) - 390px) / 2 + 18px); top: 92px; font-size: 84px; }
+.r50[data-tall] .menu-thumbs { left: calc((var(--w) - 390px) / 2 + 22px); top: 208px; gap: 8px; }
+.r50[data-tall] .menu-thumbs button { width: 60px; height: 80px; }
+.r50[data-tall] :is(.menu-text, .menu-links) { --t: 1; left: calc((var(--w) - 390px) / 2 + 22px); top: 208px; }
+.r50[data-tall] .menu-text { width: 346px; font-size: 12px; line-height: 17px; }
+.r50[data-tall] .menu-links { gap: 2px; }
+.r50[data-tall] .menu-links li { grid-template-columns: 88px auto; }
+.r50[data-tall] .menu-links span { font-size: 11px; }
+.r50[data-tall] .menu-links a { padding: 8px 0; font-size: 15px; }
+
+/* small windows: playback fills the window --------------------------------- */
+
+.sheet { position: absolute; inset: 0; z-index: 1; color: #fff; background: #040405; opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+.r50[data-view='playback'] .sheet { opacity: 1; visibility: visible; transition: opacity 0.45s ease; }
+.r50[data-sheet][data-view='playback'] .cam-layer { opacity: 0; visibility: hidden; transform: scale(1.12); transition: opacity 0.4s ease, transform 0.5s ease, visibility 0s 0.5s; }
+.sheet-photo { position: absolute; left: 0; top: 0; cursor: pointer; }
+.sheet .details {
+  position: absolute;
+  inset: auto 0 0;
+  height: 276px;
+  zoom: var(--u);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+}
+.sheet.row .details { inset: 0 0 0 auto; width: calc((100vw - var(--photo-w)) / var(--u)); height: auto; padding: 0 26px; }
+.r50 .sheet .details > :not(.pb-back) { position: relative; inset: auto; flex: none; }
+.r50 .sheet .pb-title { font-size: 46px; line-height: 1.12; margin-left: -2px; }
+.sheet .pb-count { font-size: 11px; margin-top: -8px; }
+.sheet .pb-exif { width: 100%; grid-template-columns: repeat(4, 1fr); }
+.sheet .pb-exif div { height: 40px; }
+.sheet .pb-exif dd { font-size: 18px; }
+.sheet .pb-exif dt { top: 25px; font-size: 10px; }
+.sheet :is(.histogram, .pb-hint) { display: none; }
+.r50 .sheet .strip { width: auto; height: 100px; margin: 0 -20px 0 -4px; padding: 4px 20px 4px 4px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+.sheet .strip-track { width: max-content; padding-right: 20px; }
+.r50 .sheet .strip button { width: 62px; height: 92px; }
+.r50 .sheet .pb-back { top: 22px; right: 20px; }
+.r50 .sheet.row .pb-back { right: 26px; }
+@media (min-aspect-ratio: 1/1) and (min-height: 540px) {
+  .sheet .histogram { display: block; width: 100%; height: auto; }
+}
+
+/* names on the small dial keep a readable size */
+.r50[data-tall] .dial-label button { font-size: calc(11.5px / var(--dial)); }
+
+/* small type grows on a scaled-down board so it stays readable */
+.r50:not([data-tall]) :is(.lcd-exif, .lcd-count, .lcd-set, .menu-line) { font-size: calc(13px * var(--type)); }
+.r50:not([data-tall]) .nav .wordmark { font-size: max(19px, 24px * var(--s)); }
+.r50:not([data-tall]) .nav nav { gap: max(20px, 36px * var(--s)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .r50, .r50 *, .r50 *::after {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+}

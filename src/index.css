@@ -1,0 +1,272 @@
+:root {
+  --ink: #0b0b0c;
+  --paper: #ffffff;
+  --muted: #8a8a8e;
+  --hair: #e7e6e3;
+  --serif: 'Bodoni Moda Variable', 'Bodoni 72', 'Didot', Georgia, serif;
+  --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --hand: 'Caveat', 'Segoe Print', cursive;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ------------------------------------------------------------------ */
+/* Intro                                                                */
+/* ------------------------------------------------------------------ */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.name {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  font-family: var(--serif);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 40;
+  font-weight: 500;
+  font-size: clamp(54px, 14.2vw, 290px);
+  line-height: 1;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  user-select: none;
+  /* nudge optically: Bodoni caps sit high */
+  transform: translateY(-0.04em);
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  will-change: transform;
+  /* hidden until the timeline brings each letter on: no flash of the name */
+  opacity: 0;
+}
+
+.letter .raw {
+  color: #b9b8b5;
+  filter: blur(0.6px);
+}
+
+.letter .ink {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+}
+
+.letter.wrinkle .raw,
+.letter.wrinkle .ink {
+  filter: url(#wrinkle);
+}
+
+.name-space {
+  display: inline-block;
+  width: 0.26em;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: baseline;
+  pointer-events: none;
+  color: transparent;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    transparent 42%,
+    rgba(255, 255, 255, 0.85) 49%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.85) 51%,
+    transparent 58%,
+    transparent 100%
+  );
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.sheen span {
+  display: inline-block;
+}
+
+/* props layer --------------------------------------------------------- */
+
+.props {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.prop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.16)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+}
+
+.prop svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.spike {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* set chrome (call sheet labels) ------------------------------------ */
+
+.chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chrome > * {
+  position: absolute;
+  opacity: 0;
+}
+
+.chrome .tl { left: 28px; top: 24px; }
+.chrome .tr { right: 28px; top: 24px; text-align: right; }
+.chrome .bl { left: 28px; bottom: 24px; font-variant-numeric: tabular-nums; }
+.chrome .bc {
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  color: var(--ink);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.chrome .rec {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d0121b;
+  display: inline-block;
+}
+
+.chrome .dim { color: var(--muted); }
+
+.skip {
+  position: absolute;
+  right: 22px;
+  bottom: 16px;
+  z-index: 40;
+  border: 0;
+  background: transparent;
+  padding: 8px 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skip::after {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.skip:hover::after { width: 44px; }
+.skip:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+/* layers ------------------------------------------------------------ */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.layer-polaroid { z-index: 6; opacity: 0; }
+.layer-camera { z-index: 8; }
+.layer-flash {
+  z-index: 20;
+  background: #fff;
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .chrome { font-size: 9px; letter-spacing: 0.1em; }
+  .chrome .tl, .chrome .bl { left: 16px; }
+  .chrome .tr { right: 16px; }
+  .chrome .bl { display: none; }
+  .chrome .bc { bottom: 58px; }
+  .skip { right: 50%; transform: translateX(50%); bottom: 14px; }
+}
