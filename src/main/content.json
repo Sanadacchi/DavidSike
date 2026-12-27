@@ -1,29 +1,12 @@
 {
   "shoots": [
     {
-      "id": "fatimah",
-      "title": "Fatimah",
-      "section": "portraits",
-      "photos": [
-        "IMG_8456",
-        "IMG_8445",
-        "IMG_8450",
-        "IMG_8459",
-        "IMG_8461",
-        "IMG_8469",
-        "IMG_8476",
-        "IMG_8503",
-        "IMG_8517"
-      ]
-    },
-    {
       "id": "portraits",
       "title": "Unlearning.",
       "section": "portraits",
       "photos": [
         "IMG_9431",
         "IMG_9428",
-        "IMG_9617",
         "IMG_9681",
         "IMG_9654",
         "IMG_9493",
@@ -139,24 +122,6 @@
       ]
     },
     {
-      "id": "liv-car-wash",
-      "title": "Liv - Car Wash",
-      "section": "portraits",
-      "photos": [
-        "IMG_4483",
-        "IMG_4489",
-        "IMG_4494",
-        "IMG_4495",
-        "IMG_4496",
-        "IMG_4533",
-        "IMG_4536",
-        "IMG_4537",
-        "IMG_4559",
-        "IMG_4568",
-        "IMG_4574"
-      ]
-    },
-    {
       "id": "studio",
       "title": "Studio",
       "section": "portraits",
@@ -181,6 +146,67 @@
         "IMG_2842",
         "IMG_2891",
         "IMG_2835"
+      ]
+    },
+    {
+      "id": "indoors",
+      "title": "BTS - OH NO (CASA)",
+      "section": "portraits",
+      "photos": [
+        "IMG_3384",
+        "IMG_3440",
+        "IMG_3402",
+        "IMG_3407",
+        "IMG_3414",
+        "IMG_3415",
+        "IMG_3421",
+        "IMG_3431",
+        "IMG_3432",
+        "IMG_3445",
+        "IMG_3463",
+        "IMG_3465",
+        "IMG_3442",
+        "IMG_3448",
+        "IMG_3390",
+        "IMG_3401",
+        "IMG_3458",
+        "IMG_3475",
+        "IMG_3483",
+        "IMG_3492"
+      ]
+    },
+    {
+      "id": "fatimah",
+      "title": "Fatimah",
+      "section": "portraits",
+      "photos": [
+        "IMG_8456",
+        "IMG_8445",
+        "IMG_8450",
+        "IMG_8459",
+        "IMG_8461",
+        "IMG_8469",
+        "IMG_8476",
+        "IMG_8503",
+        "IMG_8517"
+      ]
+    },
+    {
+      "id": "liv-car-wash",
+      "title": "Liv - Car Wash",
+      "section": "portraits",
+      "photos": [
+        "IMG_4483",
+        "IMG_4489",
+        "IMG_4494",
+        "IMG_4495",
+        "IMG_4496",
+        "IMG_4533",
+        "IMG_4536",
+        "IMG_4537",
+        "IMG_4559",
+        "IMG_4568",
+        "IMG_4574"
       ]
     },
     {
@@ -227,33 +253,6 @@
         "syk-3000-x-3000",
         "lkl",
         "Independence-day-flyer"
-      ]
-    },
-    {
-      "id": "indoors",
-      "title": "BTS - OH NO (CASA)",
-      "section": "portraits",
-      "photos": [
-        "IMG_3384",
-        "IMG_3440",
-        "IMG_3402",
-        "IMG_3407",
-        "IMG_3414",
-        "IMG_3415",
-        "IMG_3421",
-        "IMG_3431",
-        "IMG_3432",
-        "IMG_3445",
-        "IMG_3463",
-        "IMG_3465",
-        "IMG_3442",
-        "IMG_3448",
-        "IMG_3390",
-        "IMG_3401",
-        "IMG_3458",
-        "IMG_3475",
-        "IMG_3483",
-        "IMG_3492"
       ]
     }
   ],
