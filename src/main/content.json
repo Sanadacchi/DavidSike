@@ -1,6 +1,22 @@
 {
   "shoots": [
     {
+      "id": "fatimah",
+      "title": "Fatimah",
+      "section": "portraits",
+      "photos": [
+        "IMG_8456",
+        "IMG_8445",
+        "IMG_8450",
+        "IMG_8459",
+        "IMG_8461",
+        "IMG_8469",
+        "IMG_8476",
+        "IMG_8503",
+        "IMG_8517"
+      ]
+    },
+    {
       "id": "portraits",
       "title": "Unlearning.",
       "section": "portraits",
@@ -13,6 +29,28 @@
         "IMG_9493",
         "IMG_9644",
         "IMG_9638"
+      ]
+    },
+    {
+      "id": "all-white",
+      "title": "All white",
+      "section": "events",
+      "photos": [
+        "DSC01839",
+        "DSC02204",
+        "DSC02208",
+        "DSC01948",
+        "DSC02224",
+        "DSC01910",
+        "DSC01842",
+        "DSC02014",
+        "DSC01904",
+        "DSC01846",
+        "DSC02007",
+        "DSC01831",
+        "DSC01841",
+        "DSC01901",
+        "DSC01843"
       ]
     },
     {
@@ -84,11 +122,12 @@
     },
     {
       "id": "mr-aun",
-      "title": "Mr Aun",
+      "title": "Aun Homecoming",
       "section": "stories",
       "photos": [
-        "IMG_3892",
+        "IMG_9857",
         "IMG_9851",
+        "IMG_3892",
         "IMG_9944",
         "IMG_0022",
         "IMG_3894",
@@ -96,7 +135,6 @@
         "IMG_9854",
         "IMG_0046",
         "IMG_3934",
-        "IMG_9857",
         "IMG_9859"
       ]
     },
@@ -116,28 +154,6 @@
         "IMG_4559",
         "IMG_4568",
         "IMG_4574"
-      ]
-    },
-    {
-      "id": "all-white",
-      "title": "All white",
-      "section": "events",
-      "photos": [
-        "DSC01839",
-        "DSC02204",
-        "DSC02208",
-        "DSC01948",
-        "DSC02224",
-        "DSC01910",
-        "DSC01842",
-        "DSC02014",
-        "DSC01904",
-        "DSC01846",
-        "DSC02007",
-        "DSC01831",
-        "DSC01841",
-        "DSC01901",
-        "DSC01843"
       ]
     },
     {
@@ -208,9 +224,9 @@
       "title": "Covers",
       "section": "covers",
       "photos": [
-        "Independence-day-flyer",
+        "syk-3000-x-3000",
         "lkl",
-        "syk-3000-x-3000"
+        "Independence-day-flyer"
       ]
     },
     {
