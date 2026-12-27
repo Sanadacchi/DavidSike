@@ -1,0 +1,231 @@
+{
+  "shoots": [
+    {
+      "id": "portraits",
+      "title": "Portraits",
+      "section": "portraits",
+      "photos": [
+        "IMG_9638",
+        "IMG_9644",
+        "IMG_9493",
+        "IMG_9526",
+        "IMG_9554",
+        "IMG_9617",
+        "IMG_9590",
+        "IMG_9681",
+        "IMG_9654",
+        "IMG_9663",
+        "IMG_9428",
+        "IMG_9431"
+      ]
+    },
+    {
+      "id": "agelez",
+      "title": "Agelez",
+      "section": "brands",
+      "photos": [
+        "IMG_2946",
+        "IMG_3068",
+        "IMG_3029",
+        "IMG_3094",
+        "IMG_3081",
+        "IMG_2952",
+        "IMG_3073",
+        "IMG_3034",
+        "IMG_3100",
+        "IMG_2982",
+        "IMG_3027",
+        "IMG_3038",
+        "IMG_3043",
+        "IMG_3086",
+        "IMG_3035"
+      ]
+    },
+    {
+      "id": "knightz",
+      "title": "Knightz",
+      "section": "brands",
+      "photos": [
+        "IMG_2539",
+        "IMG_2573",
+        "IMG_2718",
+        "IMG_2680",
+        "IMG_2645",
+        "IMG_2675",
+        "IMG_2715",
+        "IMG_2554",
+        "IMG_2558",
+        "IMG_2571",
+        "IMG_2629"
+      ]
+    },
+    {
+      "id": "mr-aun",
+      "title": "Mr Aun",
+      "section": "stories",
+      "photos": [
+        "IMG_3892",
+        "IMG_9851",
+        "IMG_9944",
+        "IMG_0022",
+        "IMG_3894",
+        "IMG_9973",
+        "IMG_9854",
+        "IMG_0046",
+        "IMG_3934",
+        "IMG_9857",
+        "IMG_9859"
+      ]
+    },
+    {
+      "id": "all-white",
+      "title": "All white",
+      "section": "events",
+      "photos": [
+        "DSC02204",
+        "DSC01839",
+        "DSC02208",
+        "DSC01948",
+        "DSC02224",
+        "DSC01910",
+        "DSC01842",
+        "DSC02014",
+        "DSC01904",
+        "DSC01846",
+        "DSC02007",
+        "DSC01831",
+        "DSC01841",
+        "DSC01901",
+        "DSC01843"
+      ]
+    },
+    {
+      "id": "studio",
+      "title": "Studio",
+      "section": "portraits",
+      "photos": [
+        "IMG_3900",
+        "IMG_3876",
+        "DSC_4322-2"
+      ]
+    },
+    {
+      "id": "outdoors",
+      "title": "Outdoors",
+      "section": "brands",
+      "photos": [
+        "IMG_2868",
+        "IMG_2819",
+        "IMG_2852",
+        "IMG_2842",
+        "IMG_2891",
+        "IMG_2835"
+      ]
+    },
+    {
+      "id": "culture-night",
+      "title": "Culture night",
+      "section": "events",
+      "photos": [
+        "IMG_3148",
+        "IMG_3132",
+        "IMG_3217",
+        "IMG_3232",
+        "20250927_221258",
+        "radiate"
+      ]
+    },
+    {
+      "id": "indoors",
+      "title": "Indoors",
+      "section": "brands",
+      "photos": [
+        "IMG_4304",
+        "IMG_4275",
+        "IMG_4296",
+        "IMG_4343",
+        "IMG_4354",
+        "IMG_4350"
+      ]
+    },
+    {
+      "id": "birthday",
+      "title": "Birthday",
+      "section": "events",
+      "photos": [
+        "IMG_3719",
+        "IMG_3580",
+        "IMG_3761",
+        "IMG_3789",
+        "IMG_3821",
+        "IMG_3659",
+        "IMG_3598"
+      ]
+    },
+    {
+      "id": "covers",
+      "title": "Covers",
+      "section": "covers",
+      "photos": [
+        "Independence-day-flyer",
+        "lkl",
+        "syk-3000-x-3000"
+      ]
+    }
+  ],
+  "sections": {
+    "brands": {
+      "line": "Agelez, Knightz and more",
+      "menu": [
+        "IMG_2946",
+        "IMG_2718",
+        "IMG_3068",
+        "IMG_2539"
+      ]
+    },
+    "portraits": {
+      "line": "Garden and studio",
+      "menu": [
+        "IMG_9638",
+        "IMG_3876",
+        "IMG_9493",
+        "DSC_4322-2"
+      ]
+    },
+    "events": {
+      "line": "All white, culture night, birthday",
+      "menu": [
+        "DSC02204",
+        "IMG_3148",
+        "DSC01839",
+        "IMG_3719"
+      ]
+    },
+    "stories": {
+      "line": "Mr Aun",
+      "menu": [
+        "IMG_3892",
+        "IMG_9851",
+        "IMG_9944",
+        "IMG_3934"
+      ]
+    },
+    "covers": {
+      "line": "Flyers and cover art",
+      "menu": [
+        "Independence-day-flyer",
+        "lkl",
+        "syk-3000-x-3000"
+      ]
+    }
+  },
+  "about": {
+    "line": "Abuja, Nigeria",
+    "text": "David Sike is an Abuja-based creative trying to capture the world through his lens: portraits, brands, events and the quiet moments in between. If there is a story in it, he wants to photograph it."
+  },
+  "contact": {
+    "line": "Book a shoot",
+    "email": "sikedavid3000@gmail.com",
+    "instagram": "sike.cod"
+  }
+}

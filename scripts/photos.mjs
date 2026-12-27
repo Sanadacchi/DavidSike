@@ -5,6 +5,9 @@
  *   src/main/photos.json       size, focus point, EXIF and a real RGB histogram
  *
  * Run with: npm run photos   (add --force to redo files that already exist)
+ *
+ * Photos added in the admin panel have no original here. Their entries stay as
+ * they are, and so do focus points that were changed in the panel.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -45,7 +48,9 @@ async function histogram(file) {
 
 fs.mkdirSync(OUT, { recursive: true })
 const files = fs.readdirSync(SRC, { recursive: true }).map(String).filter((f) => /\.jpe?g$/i.test(f)).sort()
-const db = {}
+const DB = 'src/main/photos.json'
+const old = fs.existsSync(DB) ? JSON.parse(fs.readFileSync(DB, 'utf8')) : {}
+const db = { ...old }
 let bytes = 0
 for (const rel of files) {
   if (/\(1\)\.jpg$/i.test(rel)) continue // an exact duplicate
@@ -61,7 +66,7 @@ for (const rel of files) {
   db[id] = {
     w: m.width,
     h: m.height,
-    f: FOCUS[id] ?? 0.22,
+    f: old[id]?.f ?? FOCUS[id] ?? 0.22,
     shutter: t ? (t < 1 ? `1/${Math.round(1 / t)}` : `${t}s`) : null,
     aperture: e.FNumber ? `F${+e.FNumber.toFixed(1)}` : null,
     iso: e.ISO ? String(e.ISO) : null,
@@ -70,5 +75,5 @@ for (const rel of files) {
   }
   bytes += fs.statSync(big).size + fs.statSync(small).size
 }
-fs.writeFileSync('src/main/photos.json', JSON.stringify(db).replace(/("[^"]+":\{"w")/g, '\n$1') + '\n')
+fs.writeFileSync(DB, JSON.stringify(db).replace(/("[^"]+":\{"w")/g, '\n$1') + '\n')
 console.log(`${Object.keys(db).length} photos, ${(bytes / 1e6).toFixed(1)} MB`)

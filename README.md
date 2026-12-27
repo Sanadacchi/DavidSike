@@ -31,16 +31,29 @@ Built from direction 2 in Figma (values in `design/through-the-r50-spec.md`). Th
 
 Every view has its own address (`#shoot/knightz`, `#menu/events`), and those links skip the intro. Clicking the name on the camera view replays the intro.
 
-### Adding or changing photos
+## The admin panel
 
-1. Put the originals in `photos-original/` and run `npm run photos`. It writes web copies to `public/photos/` and the camera settings and histograms to `src/main/photos.json`.
-2. List the file names under a shoot in `src/main/shoots.ts`. Shoot names, section names and the order are all there.
+`/admin` is where David adds, edits, reorders and removes shoots and photos, and changes the About, Contact and menu text. There is no database: Publish makes one commit on `main`, and Netlify rebuilds the site from it.
 
-The originals and the Blender `.blend` files are kept out of the repository because of their size.
+- **Photos** are resized in the browser to a 1600px copy and a thumbnail, with the camera settings and histogram read from the file. The original is not uploaded, and the copies carry no EXIF, so no location data.
+- **Publishing** goes through two Netlify functions (`netlify/functions/`), which hold the GitHub token. If the site changed since the panel was opened, publishing stops instead of overwriting.
+- **After a publish, run `git pull`** before working on the code, because the panel commits to `main`.
 
-### About and Contact
+It needs two environment variables in Netlify, and a new deploy after setting them:
 
-The bio, the email address and the Instagram link are at the bottom of `src/main/shoots.ts`.
+| Name | What |
+| --- | --- |
+| `ADMIN_PASSWORD` | The passcode, 8 characters or more. Changing it signs everyone out |
+| `GITHUB_TOKEN` | A fine-grained token for this repository only, with Contents set to read and write |
+
+Never put either of them in this repository. It is public.
+
+To try the panel on a computer, set both in the terminal before `npm run dev`. Publishing from there changes the real site.
+
+### Adding photos from the computer instead
+
+1. Run `git pull`, put the originals in `photos-original/` and run `npm run photos`. It writes web copies to `public/photos/` and the camera settings and histograms to `src/main/photos.json`. Photos added in the panel are kept.
+2. List the file names under a shoot in `src/main/content.json`.
 
 ## Put it online
 
@@ -60,7 +73,10 @@ On Netlify, import the repository. `netlify.toml` already sets the build command
 | `src/main/MainPage.tsx` | The camera, playback and menu views and all the controls |
 | `src/main/ModeDial.tsx` | The mode dial menu |
 | `src/main/Frame.tsx` | The photo on the camera screen: fit, wipes and film |
-| `src/main/shoots.ts` | Shoots, sections and the text on them |
+| `src/main/content.json` | Shoots, their order and the text on the site |
+| `src/main/content.ts` | The rules that content must follow, shared by the site, the panel and the functions |
+| `src/admin/` | The admin panel |
+| `netlify/` | Sign-in and publishing |
 | `scripts/photos.mjs` | Web copies, camera settings and histograms from the originals |
 | `src/intro/PolaroidScene.tsx` | The print: texture, bending shader and caption |
 
