@@ -1,6 +1,27 @@
 {
   "shoots": [
     {
+      "id": "19-dangerous",
+      "title": "19 & Dangerous",
+      "section": "portraits",
+      "photos": [
+        "IMG_8356-Enhanced-NR",
+        "IMG_8359-Enhanced-NR",
+        "IMG_8360-Enhanced-NR-2",
+        "IMG_8377",
+        "IMG_8379",
+        "IMG_8382",
+        "IMG_8385-2",
+        "IMG_8387",
+        "IMG_8389",
+        "IMG_8403",
+        "IMG_8423",
+        "IMG_8427",
+        "IMG_8434",
+        "IMG_8441"
+      ]
+    },
+    {
       "id": "portraits",
       "title": "Unlearning.",
       "section": "portraits",
